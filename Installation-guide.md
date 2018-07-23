@@ -1,3 +1,13 @@
+## Developing
+
+These scripts were built with ansible > 2.4
+
+### Prerequisites
+
+* ansible > 2.4
+* docker > 17.12.0-ce
+* docker-py = 1.9.0
+
 ## Installation Guide
 
 The installation is very simple. You just need to execute the yml for your selected environment and component with ansible-playbook, just specfiying the role of the installation and the environment file, like this:
