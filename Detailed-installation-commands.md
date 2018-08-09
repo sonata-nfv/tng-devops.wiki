@@ -1,8 +1,9 @@
 ## Recomended specs for the virtual machines
 * SP VM
-cpu: 4 cores
-ram: 8 GB
-hdd: 80 GB
+** cpu: 4 cores
+** ram: 8 GB
+** hdd: 80 GB
+
 * VnV VM
 cpu: 1 cores
 ram: 4 GB
