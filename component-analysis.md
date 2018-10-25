@@ -4,4 +4,67 @@ This page contains the analysis done for each one of the 5GTANGO components abou
 We're going to use Kubernetes for deploying our V&V/SP platforms. This implies changes on each existing component at different levels. Some of them we might find that the effort to do such an adaption does not compensate for the gains. This should be the conclusion of such an analysis.
 
 # Analysis
+Please try to ask this questions per module to do the analysis:
+* Is your service stateless? Most of the REST APIs are stateless.
+* If not:
+  * Can you store the states in an external database?
+  * If we have a load balancer on front of your service and we have 3 replicas UP. Is there any issue to which container receive the message?
+  * Does your container uses rabbitmq? Do you see any issue having multiple replicas and controlling which replica is taking the data and processing it?
+  * Best Deployment strategy? Anti-affinity, Affinity. To which container?
+
+TODO: Fix the names of the repos.
+api-gtw
+bss
+cat
+clean_db
+flm
+fnct
+gtkapi
+gtk-common
+gtkrec
+gtk-sp
+gui
+influxdb
+keycloak
+kpi
+lic
+main
+mongo-express
+mongo
+monitmgr
+pgsql-monitoring
+pgsql
+pkg
+placementplugin
+placement
+pluginmgr
+portal
+probe
+prometheus
+pushgw
+rabbitmq-enable-plugins
+rabbitmq
+redis
+rep
+rlt
+sec-gtw
+sla-mgmt
+slice-mngr
+slm
+smr
+snmpmng
+srv
+tng-policy-mngr
+tng-sdk-pkg
+usr
+val
+vim-adaptor
+vim
+vmprobe
+wim-adaptor
+
+
+
+
+
 
