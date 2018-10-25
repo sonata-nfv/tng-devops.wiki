@@ -13,57 +13,34 @@ Please try to ask this questions per module to do the analysis:
   * Best Deployment strategy? Anti-affinity, Affinity. To which container?
 
 TODO: Fix the names of the repos.
-api-gtw
-bss
-cat
-clean_db
-flm
-fnct
-gtkapi
-gtk-common
-gtkrec
-gtk-sp
-gui
-influxdb
-keycloak
-kpi
-lic
-main
-mongo-express
-mongo
-monitmgr
-pgsql-monitoring
-pgsql
-pkg
-placementplugin
-placement
-pluginmgr
-portal
-probe
-prometheus
-pushgw
-rabbitmq-enable-plugins
-rabbitmq
-redis
-rep
-rlt
-sec-gtw
-sla-mgmt
-slice-mngr
-slm
-smr
-snmpmng
-srv
-tng-policy-mngr
-tng-sdk-pkg
-usr
-val
-vim-adaptor
-vim
-vmprobe
-wim-adaptor
-
-
+## broker: 
+## functionlifecyclemanagement: 
+## influxdb: 
+## mongo: 
+## placementexecutive: 
+## placementplugin: 
+## pluginmanager: 
+## servicelifecyclemanagement: 
+## son-monitor-manager: 
+## son-monitor-postgres: 
+## son-monitor-prometheus: 
+## son-monitor-pushgateway: 
+## son-monitor-snmpmng: 
+## son-postgres: 
+## son-sp-infrabstract: 
+## specificmanagerregistry: 
+## tng-api-gtw: 
+## tng-cat: 
+## tng-gtk-common: 
+## tng-gtk-sp: 
+## tng-policy-mngr: 
+## tng-portal: 
+## tng-rep: 
+## tng-sdk-package: 
+## tng-sec-gtw: 
+## tng-sla-mgmt: 
+## tng-slice-mngr: 
+## wim-adaptor: 
 
 
 
