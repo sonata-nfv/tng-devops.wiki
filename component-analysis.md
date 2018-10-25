@@ -12,7 +12,6 @@ Please try to ask this questions per module to do the analysis:
   * Does your container uses rabbitmq? Do you see any issue having multiple replicas and controlling which replica is taking the data and processing it?
   * Best Deployment strategy? Anti-affinity, Affinity. To which container?
 
-TODO: Fix the names of the repos.
 ## broker: 
 ## functionlifecyclemanagement: 
 ## influxdb: 
