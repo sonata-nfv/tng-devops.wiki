@@ -14,6 +14,7 @@ Please try to ask these questions per container to do the analysis:
 
 ## broker
 ## functionlifecyclemanagement
+## ia-nbi
 ## influxdb
 ## mongo
 ## placementexecutive
@@ -83,7 +84,11 @@ Please try to ask these questions per container to do the analysis:
 ## tng-sec-gtw
 ## tng-sla-mgmt
 ## tng-slice-mngr
-## wim-adaptor
+## vim-wrapper-heat
+## vim-wrapper-mock
+## vim-wrapper-ovs
+## wim-wrapper-mock
+## wim-wrapper-vtn
 
 
 
