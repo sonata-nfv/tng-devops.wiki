@@ -97,6 +97,15 @@ Please try to ask these questions per container to do the analysis:
 
 ## tng-sec-gtw
 ## tng-sla-mgmt
+- Is it stateless? No
+
+- Can you store the states in an external database? Yes, currently it uses a PostgreSQL DB to store the records, so it can be used to store the states as well.
+
+- If we have a load balancer on front of your service and we have 3 replicas UP. Is there any issue to which container receive the message? No, as far as the request is served by just one replica of the service. 
+
+- Does your container uses rabbitmq? Do you see any issue having multiple replicas and controlling which replica is taking the data and processing it? It uses RabbitMQ to communicate with the MANO and the monitoring manager in order to create the final agreement when the service is instantiated and set the agreement to violated when there is a violation. The issue is, while all the replicas will be consumers of the same queue-topic, i guess the message will be consumed and processed by all the running instances. If rabbitmq doesn't solve this itself, we may need another "ïnside tool" to manage the consumption of the messages  by only one instance of our service. 
+
+- Best Deployment strategy? Anti-affinity, Affinity. I do not see any restriction to this.
 ## tng-slice-mngr
 ## vim-wrapper-heat
 - Is it stateless? No
