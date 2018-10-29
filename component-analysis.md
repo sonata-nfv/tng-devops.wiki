@@ -40,6 +40,17 @@ Please try to ask these questions per container to do the analysis:
 * Is it stateless? Currently, yes. We have to design the best integration with User Management, and redo this analysis.
 
 ## tng-cat
+
+- Is the service stateless? Yes. The nature of the service is the storage of documents
+ 
+- Can you store the states in an external database? Since the aim of tng-cat component is the storage of the received documents while it saves everything in MongoDB, the states are saved in the MongoDB.
+
+- Does your container uses rabbitmq? No.
+    
+- Do you see any issue having multiple replicas and controlling which replica is taking the data and processing it? No
+    
+- Best Deployment strategy? Anti-affinity, Affinity. To which container? None.
+
 ## tng-gtk-common
 
 - Is it stateless? No
