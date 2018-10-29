@@ -87,6 +87,14 @@ Please try to ask these questions per container to do the analysis:
 ## tng-portal
 ## tng-rep
 ## tng-sdk-package
+
+* Is you service stateless? No! During the unpackaging there are one or more "unpackaging processes".
+* Can you store the states in an external database? In principle yes, e.g., in a MongoDB. Problem is that the tool is also used as SDK tool, where we do not have MongoDBs etc. available. So the state externalization has to be implemented only for the case were the packager runs as part of the Gatekeeper. Doable. But effort.
+* If we have a load balancer in front of your service and we have 3 replicas UP. Is there any issue to which container receive the message? No, if the state of the running unpackaging processes is externalized, each of the containers cann answer those requests.
+* Does your container uses rabbitmq? No.
+* Do you see any issue having multiple replicas and controlling which replica is taking the data and processing it? No.
+* Best Deployment strategy? Anti-affinity, Affinity. To which container? None.
+
 ## tng-sec-gtw
 ## tng-sla-mgmt
 ## tng-slice-mngr
