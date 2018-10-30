@@ -21,3 +21,46 @@ There are three kinds of probes that can be created:
 * TCP
 * Command 
 
+### Liveness probe example, the tng-rep example:
+We have three options to implement the readiness probe for the tng-rep microservice. We will address all of them for this microservice.
+
+#### HTTP:
+In case of http, tng-rep is a web server based microservice and we have implemented a response in the endpoint `http://tng-rep:/ping` with the content `'{"ping": "pong"}'` and 200. If the service is not alive or not yet started then we will have a timeout.
+
+**NOTE:** Any code greater than or equal to `200` and less than `400` indicates success. Any other code indicates failure.
+
+The configuration of the kubernetes deployment will have the following fields for the readiness probe.
+
+```yaml
+    livenessProbe:
+      httpGet:
+        path: /ping
+        port: 4012
+      initialDelaySeconds: 3
+      periodSeconds: 3
+```
+
+Aditionally, the `periodSeconds` field specifies that the kubelet should perform a liveness probe every 3 seconds. The `initialDelaySeconds` field tells the kubelet that it should wait 3 seconds before performing the first probe
+
+### TCP:
+In case of TCP, the kubelet will attempt to open a socket to your container on the specified port. If it can establish a connection, the container is considered healthy, if it can’t it is considered a failure. For this microservice the port we will check is the 4012.
+
+The configuration of the kubernetes deployment will looks like:
+
+```yaml
+    livenessProbe:
+      tcpSocket:
+        port: 8080
+      initialDelaySeconds: 15
+      periodSeconds: 20
+```
+
+The initialDelaySeconds and periodSecods are the same used in HTTP.
+
+
+
+
+
+
+
+
