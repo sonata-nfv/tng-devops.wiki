@@ -16,7 +16,7 @@ Sometimes, applications are temporarily unable to serve traffic. For example, an
 
 ## Probes types:
 
-There is 3 kind of probes that can be created:
+There are three kinds of probes that can be created:
 * HTTP
 * TCP
 * Command 
