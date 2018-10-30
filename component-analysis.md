@@ -28,10 +28,55 @@ Please try to ask these questions per container to do the analysis:
 ## pluginmanager
 ## servicelifecyclemanagement
 ## son-monitor-manager
+- Is it stateless? Yes, is a REST API application 
+
+- Can you store the states in an external database? Yes, it already uses a PostgreSQL DB to store information. 
+ 
+- If we have a load balancer on front of your service and we have 3 replicas UP. Is there any issue to which container receive the message? NO
+ 
+- Does your container uses rabbitmq? Do you see any issue having multiple replicas and controlling which replica is taking the data and processing it? It doesn't uses RabbitMQ 
+
+- Best Deployment strategy? Anti-affinity, Affinity. To which container?
 ## son-monitor-postgres
+- Is it stateless? Yes
+
+- Can you store the states in an external database? It's a database 
+ 
+- If we have a load balancer on front of your service and we have 3 replicas UP. Is there any issue to which container receive the message? It cant be used in that way.
+ 
+- Does your container uses rabbitmq? Do you see any issue having multiple replicas and controlling which replica is taking the data and processing it? It doesn't uses RabbitMQ 
+
+- Best Deployment strategy? Anti-affinity, Affinity. To which container?
 ## son-monitor-prometheus
+- Is it stateless? No, Prometheus server is stateless but websocket server is not 
+
+- Can you store the states in an external database? Yes, it already uses a PostgreSQL DB to store information. 
+ 
+- If we have a load balancer on the front of your service and we have 3 replicas UP. Is there any issue to which container receive the message? No, but we must ensure that all instances gather data from all monitoring targets  
+ 
+- Does your container uses rabbitmq? Do you see any issue having multiple replicas and controlling which replica is taking the data and processing it? it uses RabbitMQ in order to communicate with SLA, POLICY and MANO.
+
+- Best Deployment strategy? Anti-affinity, Affinity. To which container?
 ## son-monitor-pushgateway
+- Is it stateless? Yes 
+
+- Can you store the states in an external database? 
+ 
+- If we have a load balancer on front of your service and we have 3 replicas UP. Is there any issue to which container receive the message? The issue that all pushgateway instances must be configured as targets in Prometheus container 
+ 
+- Does your container uses rabbitmq? Do you see any issue having multiple replicas and controlling which replica is taking the data and processing it? It doesn't uses RabbitMQ 
+
+- Best Deployment strategy? Anti-affinity, Affinity. To which container?
 ## son-monitor-snmpmng
+- Is it stateless? NO 
+
+- Can you store the states in an external database? Yes, it already uses a PostgreSQL DB to store information. 
+ 
+- If we have a load balancer on front of your service and we have 3 replicas UP. Is there any issue to which container receive the message? NO
+ 
+- Does your container uses rabbitmq? Do you see any issue having multiple replicas and controlling which replica is taking the data and processing it? It doesn't uses RabbitMQ 
+
+- Best Deployment strategy? Anti-affinity, Affinity. To which container?
 ## son-postgres
 ## son-sp-infrabstract
 ## specificmanagerregistry
