@@ -142,15 +142,15 @@ Please try to ask these questions per container to do the analysis:
 
 ## tng-portal
 
-Is the service stateless? Yes.
+* Is the service stateless? Yes.
 
-Can you store the states in an external database? Yes.
+* Can you store the states in an external database? Yes.
 
-Does your container uses rabbitmq? No.
+* Does your container uses rabbitmq? No.
 
-Do you see any issue having multiple replicas and controlling which replica is taking the data and processing it? No.
+* Do you see any issue having multiple replicas and controlling which replica is taking the data and processing it? No.
 
-Best Deployment strategy? Anti-affinity, Affinity. To which container? None.
+* Best Deployment strategy? Anti-affinity, Affinity. To which container? None.
 
 ## tng-rep
 ## tng-sdk-package
