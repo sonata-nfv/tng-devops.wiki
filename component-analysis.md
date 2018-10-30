@@ -78,7 +78,6 @@ Please try to ask these questions per container to do the analysis:
 
 - Best Deployment strategy? Anti-affinity, Affinity. To which container?
 ## son-postgres
-## son-sp-infrabstract
 ## specificmanagerregistry
 ## tng-api-gtw
 
