@@ -6,7 +6,7 @@ In order to enable automatic status recognition from kubernetes of microservices
 
 Extracted from kubernetes [documentation](https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-probes/):
 
-### Liveness:
+### Liveness probe:
 
 Many applications running for long periods of time eventually transition to broken states, and cannot recover except by being restarted. Kubernetes provides liveness probes to detect and remedy such situations.
 
@@ -16,7 +16,7 @@ Sometimes, applications are temporarily unable to serve traffic. For example, an
 
 ## Probes types:
 
-There are three kinds of probes that can be created:
+There are three kinds of probes that can be created for liveness and readiness:
 * HTTP
 * TCP
 * Command 
@@ -58,7 +58,26 @@ The configuration of the kubernetes deployment will look like:
 The initialDelaySeconds and periodSecods are the same used in HTTP.
 
 ### Command:
-In case we can't 
+In case we can't implement HTTP or TCP probes due our service is not listening in any port, then we could use a command that exit with 0 in case of everything is OK and returns other in case something is wrong.
+
+An example can be a script that grabs the PID of the service from PID file and check if the PID exists in the list of processes. Another example can be to implement a script that implements checks using your code as databases connections opened, requests in the queue. The script itself has to have the heuristic to determine if the service is ok or not.
+
+In kubernetes the snipet to add the liveness probe will be:
+
+```yaml
+    livenessProbe:
+      exec:
+        command:
+        - cat
+        - /tmp/healthy
+      initialDelaySeconds: 5
+      periodSeconds: 5
+```
+
+To perform a probe, the kubelet executes the command cat /tmp/healthy in the Container. If the command succeeds, it returns 0, and the kubelet considers the Container to be alive and healthy. If the command returns a non-zero value, the kubelet kills the Container and restarts it.
+
+### Readiness probe example, the tng-rep microservice:
+Readiness probes are defined similar than Liveness probes
 
 
 
