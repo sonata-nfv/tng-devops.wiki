@@ -58,8 +58,7 @@ The configuration of the kubernetes deployment will look like:
 The initialDelaySeconds and periodSecods are the same used in HTTP.
 
 ### Command:
-In case we don't expose http or a port for the microservice we have 
-
+In case we can't 
 
 
 
