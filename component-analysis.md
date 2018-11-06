@@ -13,6 +13,13 @@ Please try to ask these questions per container to do the analysis:
   * Best Deployment strategy? Anti-affinity, Affinity. To which container?
 
 ## broker
+- Is your service stateless? NO
+
+- If we have a load balancer on front of your service and we have 3 replicas UP. Is there any issue to which container receive the message? NO
+Need to deploy with helm chart https://bitnami.com/stack/rabbitmq/helm
+
+- Best Deployment strategy? Anti-affinity, Affinity. To which container? 
+
 ## functionlifecyclemanagement
 ## ia-nbi
 - Is it stateless? No
@@ -22,7 +29,22 @@ Please try to ask these questions per container to do the analysis:
 - Does your container uses rabbitmq? Do you see any issue having multiple replicas and controlling which replica is taking the data and processing it? It uses RabbitMQ to communicate with the wrappers an with the mano. 'State' (the correlation ID) is passed in each message: we have to be sure that only one message is sent to the MANO/Wrappers on a request. 
 - Best Deployment strategy? Anti-affinity, Affinity. To which container?
 ## influxdb
+- Is your service stateless? NO
+
+- If we have a load balancer on front of your service and we have 3 replicas UP. Is there any issue to which container receive the message? no
+Need to deploy with helm chart https://github.com/helm/charts/tree/master/stable/influxdb
+https://www.influxdata.com/blog/influxdb-clustering/
+
+- Best Deployment strategy? Anti-affinity, Affinity. To which container? Affinity with son-monitor for writing/reading data. Antiaffinity between them.
+
 ## mongo
+- Is your service stateless? NO
+
+- If we have a load balancer on front of your service and we have 3 replicas UP. Is there any issue to which container receive the message? NO
+Need to deploy with helm chart https://bitnami.com/stack/mongodb/helm
+
+- Best Deployment strategy? Anti-affinity, Affinity. To which container? Affinity with son-progress for writing/reading data
+
 ## placementexecutive
 ## placementplugin
 ## pluginmanager
@@ -78,6 +100,15 @@ Please try to ask these questions per container to do the analysis:
 
 - Best Deployment strategy? Anti-affinity, Affinity. To which container?
 ## son-postgres
+- Is your service stateless? NO
+
+- Can you store the states in an external database? n/a
+
+- If we have a load balancer on front of your service and we have 3 replicas UP. Is there any issue to which container receive the message? NO
+Need to deploy with helm chart https://bitnami.com/stack/postgresql/helm
+
+- Best Deployment strategy? Anti-affinity, Affinity. To which container? Affinity with tng-rep and mongo
+
 ## specificmanagerregistry
 ## tng-api-gtw
 
@@ -152,6 +183,10 @@ Please try to ask these questions per container to do the analysis:
 * Best Deployment strategy? Anti-affinity, Affinity. To which container? None.
 
 ## tng-rep
+- Is your service stateless? YES
+
+- Best Deployment strategy? Anti-affinity, Affinity. To which container? Affinity with mongo
+
 ## tng-sdk-package
 
 * Is you service stateless? No! During the unpackaging there are one or more "unpackaging processes".
@@ -162,6 +197,10 @@ Please try to ask these questions per container to do the analysis:
 * Best Deployment strategy? Anti-affinity, Affinity. To which container? None.
 
 ## tng-sec-gtw
+- Is your service stateless? yes
+
+- Best Deployment strategy? Anti-affinity, Affinity. To which container? Affinity with tng-portal and tng-api-gtw
+
 ## tng-sla-mgmt
 - Is it stateless? No
 
