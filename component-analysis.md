@@ -172,7 +172,14 @@ Please try to ask these questions per container to do the analysis:
 - Does your container uses rabbitmq? Do you see any issue having multiple replicas and controlling which replica is taking the data and processing it? It uses RabbitMQ to communicate with the MANO and the monitoring manager in order to create the final agreement when the service is instantiated and set the agreement to violated when there is a violation. The issue is, while all the replicas will be consumers of the same queue-topic, i guess the message will be consumed and processed by all the running instances. If rabbitmq doesn't solve this itself, we may need another "ïnside tool" to manage the consumption of the messages  by only one instance of our service. 
 
 - Best Deployment strategy? Anti-affinity, Affinity. I do not see any restriction to this.
+
 ## tng-slice-mngr
+* Is the service stateless? Not yet, working to give asynchronism with the gtkp to make it stateless.
+* Can you store the states in an external database? Yes throught tng-rep/cat.
+* Does your container uses rabbitmq? No.
+* Do you see any issue having multiple replicas and controlling which replica is taking the data and processing it? No, as long as all replicas share all the information saved in the tng-rep/cat components.
+* Best Deployment strategy? Anti-affinity, Affinity. To which container?
+
 ## vim-wrapper-heat
 - Is it stateless? No
 
