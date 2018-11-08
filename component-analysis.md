@@ -170,6 +170,15 @@ Need to deploy with helm chart https://bitnami.com/stack/postgresql/helm
 
 ## tng-policy-mngr
 
+* Is your service stateless? Most of the REST APIs are stateless. NO. Rest requests are stateless but not the way the information that comes from rabbitmq is managed.
+* If not:
+  * Can you store the states in an external database? YES
+  * If we have a load balancer on front of your service and we have 3 replicas UP. Is there any issue to which container receive the message? Now YES. we change the internal architecture so as to support it.
+  * Does your container uses rabbitmq? Do you see any issue having multiple replicas and controlling which replica is taking the data and processing it? YES. we plan to solve it by setting dynamic filters to replicas and lock the info that is already consumed by a replica.
+  * Best Deployment strategy? Anti-affinity, Affinity. To which container? Affinity with nexus repository that will be a new container where the policy rules will be hosted.
+
+
+
 ## tng-portal
 
 * Is the service stateless? Yes.
